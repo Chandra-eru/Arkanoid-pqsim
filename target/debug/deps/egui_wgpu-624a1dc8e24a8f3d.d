@@ -1,0 +1,11 @@
+/home/gabrielmat/Projetos/Trecs_rust/Arkanoid-pqsim/target/debug/deps/egui_wgpu-624a1dc8e24a8f3d.d: /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/lib.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/renderer.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/setup.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/capture.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/winit.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/egui.wgsl /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/texture_copy.wgsl
+
+/home/gabrielmat/Projetos/Trecs_rust/Arkanoid-pqsim/target/debug/deps/libegui_wgpu-624a1dc8e24a8f3d.rmeta: /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/lib.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/renderer.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/setup.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/capture.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/winit.rs /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/egui.wgsl /home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/texture_copy.wgsl
+
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/lib.rs:
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/renderer.rs:
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/setup.rs:
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/capture.rs:
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/winit.rs:
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/egui.wgsl:
+/home/gabrielmat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/egui-wgpu-0.37.0/src/texture_copy.wgsl:

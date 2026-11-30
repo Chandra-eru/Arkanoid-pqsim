@@ -1,1 +1,1 @@
-/home/gabrelmat/Projetos/Trecs_Rust/Arkanoid/target/debug/arkanoid: /home/gabrelmat/Projetos/Trecs_Rust/Arkanoid/src/arkanoid.rs
+/home/gabrielmat/Projetos/Trecs_rust/Arkanoid-pqsim/target/debug/arkanoid: /home/gabrielmat/Projetos/Trecs_rust/Arkanoid-pqsim/src/arkanoid.rs

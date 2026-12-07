@@ -6,16 +6,20 @@ struct Player{//pontuação e as porras dos caralhjos
     vidas: usize,
     fases: u32,
 }
-
+//separar as coisitas né paê
+//********************************************************
 struct Navezinha{//aquela treco para rebater mover para esquerda ou para direito e upar 
     posicaox: usize,
     velocidade: f64, //pensa na pora de um treco carteziano
     estado: usize,//para poderzinhos e os caralho
 }
 impl Navezinha  {//"metodos" pra struct lembrar do self e tal coisas
-    fn mover_d(&mut self, tecla:bool){
+    fn mover_d(&mut self, tecla:bool){//vai ter fazer tipo um malabarismo tgld
         self.posicaox += 1;
     } 
+    fn atualizar_x(&mut self, nova_posicao:usize){
+        self.posicaox = nova_posicao;
+    }
 }
 
 struct Tela {
@@ -25,16 +29,19 @@ impl Tela{// um desenha outro atualiza os pixel e outro vai tomar no cu
      fn mostr_tela(&self){
         for i in (0..10){
             for j in (0..10){
-                print!("{}", self.pixel[i][j]);
+                print!(" {}", self.pixel[i][j]);
             }
             println!("");
         }
+        for i in 1..16{
+            println!("");
+        }
+    } 
+    fn atualizar_pxl(&mut self, posicao:usize, new_posicao:usize){//posicao antiga e depois nova 
+        self.pixel[9][posicao] ='.';
+        self.pixel[9][new_posicao] ='X';
     }
-    fn escrever_tela(&mut self, posicao:usize){
-        self.pixel[9][posicao] = 'X';
-    }
-    //perafn atualizar_pxl()
-}
+}       
 
 //structs em cima e funções embaixo quero eu 
 fn main() {// Primeiro fazer uma tela q se atualiza com os comandoshhh
@@ -47,29 +54,35 @@ fn main() {// Primeiro fazer uma tela q se atualiza com os comandoshhh
         let mut tela = Tela{ //ok tô pegando a visão
             pixel: [['.';10];10],
         };
+            let mut tecla:bool = true;
+            let mut teste:String = String::new();
 
-        tela.escrever_tela(nave.posicaox);
+        match teste{
+            treco,
+            treco2,
+            trecos3,
+        }
+        tela.atualizar_pxl(nave.posicaox, 0);
+        nave.atualizar_x(0);//bem isso tem vários jeitos de fazer 
         tela.mostr_tela();
+        println!("{}", nave.posicaox);
 }
-//*************************************************************
 // Treco pra ler coisinhas gerais/ tá funcionando os treco nicee
+//*************************************************************
 fn ler_entrada()->String {
     let mut entrada:String = String::new();
     io::stdin().read_line(&mut entrada)
         .expect("Tristezas");
     entrada = entrada.trim().to_string();//tirar o \n
-
 entrada
 }
-//*************************************************************
 // Converter+coisintas/ tá funcionando os trecos
+//*************************************************************
 fn conversor_num(entrada:&String) ->u32{//tá meio quebradinho mas tá okayzinho  eu acho 
     let num:u32 = entrada.parse()
         .expect("aaaaaaaaaaaaaaaah"); 
     num 
 }
-
-
 
 
 

@@ -1,5 +1,13 @@
+// ||
 use std::io;
-use ratatui::{DefaultTerminal, Frame};
+use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
+use ratatui::DefaultTerminal;
+use ratatui::Frame;
+use ratatui::layout::{Constraint, Layout, Rect};
+use ratatui::style::{Style, Stylize};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Block, BorderType};
+//ææææææææææææææææææææææææææææææææææææææææææææææææææææææææ
 
 struct Player{//pontuação e as porras dos caralhjos
     pontuação: u32, //lembrar de fazer um negocio que salva a maior pontuação
@@ -21,29 +29,48 @@ impl Navezinha  {//"metodos" pra struct lembrar do self e tal coisas
         self.posicaox = nova_posicao;
     }
 }
-
-struct Tela {
-    pixel:[[char; 10]; 10],
+//gradezinha de blocos que fica lá em cima
+//********************************************************
+struct Blocos{
+    resist: u32,
+    posx:usize,
+    posy:usize,
 }
-impl Tela{// um desenha outro atualiza os pixel e outro vai tomar no cu
-     fn mostr_tela(&self){
-        for i in (0..10){
-            for j in (0..10){
-                print!(" {}", self.pixel[i][j]);
+struct Grade{
+    num_bloco:u32,
+    blocos:Vec<Blocos>,
+}
+// Uma tentativa de interface.
+//*************************************************************
+fn tuitui() ->io::Result<()>{//só para não me perder/ isso aq é para rodar no main
+    ratatui::run(app)//sim tudo isso é funcionamente juntos são 3 coisa sque trabalham juntas 
+}
+fn app(terminal: &mut DefaultTerminal) ->io::Result<()>{//isso aq é oq realmente roda e mantém a interface
+    loop {
+        terminal.draw(render)?;
+        if let Event::Key(key) = event::read()?{
+            if key.code == KeyCode::Char('q'){
+                break Ok(());
             }
-            println!("");
         }
-        for i in 1..16{
-            println!("");
-        }
-    } 
-    fn atualizar_pxl(&mut self, posicao:usize, new_posicao:usize){//posicao antiga e depois nova 
-        self.pixel[9][posicao] ='.';
-        self.pixel[9][new_posicao] ='X';
     }
-}       
+}
+fn render(frame: &mut Frame){// isso é oq tá dentro da interface
+    let vertical = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).spacing(1);
+    let horizontal = Layout::horizontal([Constraint::Percentage(33); 3]).spacing(1);
+    let [top, main] = frame.area().layout(&vertical);
+    let [left, middle, right] = main.layout(&horizontal);
 
-//structs em cima e funções embaixo quero eu 
+    let title = Line::from_iter([
+            Span::from("BLOCKSSS, eu espero"),
+            Span::from("Se tudo der certo q é para quitar"),
+        ]);
+    frame.render_widget(title.centered(), top);
+
+
+}
+
+//mover com os trequinhos, ou os bloco de cima? e melhor aprender o ratatatui 
 fn main() {// Primeiro fazer uma tela q se atualiza com os comandoshhh
     println!("FOI CARALHO!!!!");
         let mut nave = Navezinha{
@@ -54,18 +81,7 @@ fn main() {// Primeiro fazer uma tela q se atualiza com os comandoshhh
         let mut tela = Tela{ //ok tô pegando a visão
             pixel: [['.';10];10],
         };
-            let mut tecla:bool = true;
-            let mut teste:String = String::new();
-
-        match teste{
-            treco,
-            treco2,
-            trecos3,
-        }
-        tela.atualizar_pxl(nave.posicaox, 0);
-        nave.atualizar_x(0);//bem isso tem vários jeitos de fazer 
-        tela.mostr_tela();
-        println!("{}", nave.posicaox);
+    tuitui();
 }
 // Treco pra ler coisinhas gerais/ tá funcionando os treco nicee
 //*************************************************************
@@ -83,29 +99,3 @@ fn conversor_num(entrada:&String) ->u32{//tá meio quebradinho mas tá okayzinho
         .expect("aaaaaaaaaaaaaaaah"); 
     num 
 }
-
-
-
-
-
-
-
-
-//*************************************************************
-// coisasa para a interface eu acho
-fn app(terminal: &mut DefaultTerminal) -> std::io::Result<()>{
-    loop{
-        terminal.draw(render)?;
-        if crossterm::event::read()?.is_key_press(){
-            break Ok(())
-        }
-    }
-}
-fn render(frame: &mut Frame){
-    frame.render_widget("FOIIIII CARALHOOO", frame.area());
-}
-// tipo     /cabeçario/    coisas de pontunação e coisas 
-//          /corpo   /      bolinhas e coisas 
-//          /baixo   /
-//                      quadrado de fazer coisas 
-// a parte de baixo funciona como um vetor que pode ser mudando de um treco para o outro hhhhh

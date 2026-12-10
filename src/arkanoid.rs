@@ -78,9 +78,6 @@ fn main() {// Primeiro fazer uma tela q se atualiza com os comandoshhh
             velocidade: 0.0,// isso é meio comico não?
             estado: 0,      // Mesma energia do vire para a direita para virar para a esquerda
         };
-        let mut tela = Tela{ //ok tô pegando a visão
-            pixel: [['.';10];10],
-        };
     tuitui();
 }
 // Treco pra ler coisinhas gerais/ tá funcionando os treco nicee
